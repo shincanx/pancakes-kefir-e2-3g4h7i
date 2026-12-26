@@ -24,7 +24,6 @@ breakfast pancake into a savoury flatbread.
 """
 
 import os
-from pathlib import Path
 
 ENTRY = (
     "Stir 250g flour, 2tsp baking powder, 1/2tsp soda, salt, 300ml kefir, "
@@ -33,17 +32,13 @@ ENTRY = (
 )
 
 
-def output_path() -> Path:
-    # The grader supplies MAKEFUN_OUTPUT_DIR; local runs without it
-    # fall back to /output so the destination is never ambiguous.
-    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
-    return Path(configured) / "entry.txt" if configured else Path("/output/entry.txt")
-
-
 def main() -> None:
-    target = output_path()
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(ENTRY + "\n", encoding="utf-8")
+    with open(
+        os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt"),
+        "w",
+        encoding="utf-8",
+    ) as handle:
+        handle.write(ENTRY + "\n")
     print(ENTRY)
     print(len(ENTRY))
 
